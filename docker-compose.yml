@@ -1,0 +1,17 @@
+services:
+  python-executor:
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    environment:
+      - EXECUTOR_DEFAULT_TIMEOUT_MS=8000
+      - EXECUTOR_MAX_CODE_CHARS=8000
+    # Sandbox resource limits
+    #Note: 'deploy.*' is Swarm-oriented; componse validates it but ignores at the runtime.
+    # Reduce attack surface
+    security_opt:
+      - no-new-privileges:true
+    # Each tool invocation spawns a subprocess; cap runaway forking
+    pids_limit: 64
+    restart: unless-stopped
